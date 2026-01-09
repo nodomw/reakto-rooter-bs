@@ -10,3 +10,18 @@ export async function loader({
 
   return receptek.find((r) => r.id === id);
 }
+
+export default function ReceptDetailPage({
+  loaderData,
+}: Route.ComponentProps) {
+  if (!loaderData) {
+    return <h1>Recept nem található</h1>;
+  }
+
+  return (
+    <div>
+      <h1>{loaderData.nev}</h1>
+      <p>{loaderData.leiras}</p>
+    </div>
+  );
+}
